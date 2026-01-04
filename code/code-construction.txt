@@ -1,0 +1,62 @@
+UoC Cyber Security
+on Fedora VM image
+
+Code files:
+  test0-ret.c
+  test1.c
+    - C source code
+  test2.cpp
+    - C++ source code
+  testA_x64.s
+    - x86_64 assembly code
+  testB_x32.s
+    - i386+ assembly code
+  HelloFedora.java
+    - Java source code
+  hello.rs
+    - Rust source code
+
+Instruction:
+
+ (Note, '$' indicates command line prompt)
+
+Compile C code natively (to 64bit)...
+ $  gcc  test1.c  -o test1_64
+
+Compile C code to 32bit...
+ $  gcc  test1.c  -m32  -o test1_32
+
+Compile C++ code natively (to 64bit)...
+ $  g++  test2.cpp  -o test2_64
+
+Compile C++ code to 32bit...
+ $  g++  test2.cpp  -m32  -o test2_32
+
+
+Step by step compilation (C)
+ $  gcc  -S test1.c          ## outputs test1.s
+ $  gcc  -c test1.s          ## outputs test1.o
+ $  gcc  test1.o  -o test1         
+
+
+Assemble 64bit assembly file to native size (64bit)...
+ $  nasm  -f elf64  -o testA_64.o  testA_64.s
+ $  ld  -o testA_64  testA_64.o
+
+Assemble 32bit assembly file to 32bit...
+ $  nasm  -f elf32  -o testB_32.o  testB_32.s
+ $  ld  -m elf_i386  -o testB_32  testB_32.o
+
+
+To get a return value:
+ $  ./test0      ## run program (test0-ret)
+ $  echo $?      ## prints the value return from the last prog
+
+
+Compile Java code...
+ $  javac  HelloFedora.java
+
+Compile Rust code...
+ $  rustc  hello.rs
+
+

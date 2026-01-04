@@ -1,0 +1,50 @@
+#cd ~/code/
+# READ: code-instruction.info
+#
+# To compile natively (to 64bit)...
+#  C
+gcc  -g  test1.c  -o test1_64
+#  C++
+g++  -g  test2.cpp  -o test2_64
+#
+# To compile to 32bit...
+#  C
+gcc  -g  test1.c  -o test1_32  -m32
+#  C++
+g++  -g  test2.cpp  -o test2_32  -m32
+#
+# Test...
+./test1_64
+./test1_32
+./test2_64
+./test2_32
+file ./test1_64
+file ./test1_32
+file ./test2_64
+file ./test2_32
+#
+#
+#
+# To assemble 64bit assembly file to native size (64bit)...
+nasm  -f elf64  -o testA_64.o  testA_64.s
+ld  -o testA_64  testA_64.o
+#
+# To assemble 32bit assembly file to 32bit...
+nasm  -f elf32  -o testB_32.o  testB_32.s
+ld  -m elf_i386  -o testB_32  testB_32.o
+#
+#  crt1.o in:  /usr/lib64/
+#
+#
+### Other langs ###
+#
+# To java-compile...
+#javac  HelloFedora.java
+# To run...
+#java HelloFedora
+#
+# To rust-compile...
+#rustc  hello.rs
+#
+#
+#
